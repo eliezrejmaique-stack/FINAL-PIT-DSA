@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from bst import BST, AVLTree
 from game import SkybridgeGame
 
@@ -69,11 +70,19 @@ class VictoryTest(unittest.TestCase):
 
         game.player_name = StringValue("Alex")
         game.status = StringValue("")
+        callbacks = []
+        game.root_window = type(
+            "FakeRoot", (), {"after_idle": lambda _self, callback: callbacks.append(callback)}
+        )()
         game.check_outcome()
 
         self.assertTrue(game.finished)
         self.assertTrue(game.won)
         self.assertIn("WIN", game.status.get())
+        self.assertEqual(len(callbacks), 1)
+        with patch("game.messagebox.showinfo") as showinfo:
+            callbacks[0]()
+        showinfo.assert_called_once()
 
 
 if __name__ == "__main__":

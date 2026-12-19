@@ -15,7 +15,7 @@ Coverage:
 - Insert 47, duplicate rejection, the 25, 30, and 40 deletion sequence, and root change.
 - Invalid search and delete behavior.
 - AVL inorder preservation.
-- Exact 18-meter completion sets the victory state and WIN result.
+- Exact 18-meter completion sets the victory state, WIN result, and schedules the victory pop-up.
 
 ## Required tree sequence
 

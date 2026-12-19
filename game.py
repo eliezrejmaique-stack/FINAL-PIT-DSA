@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 from bst import BST, AVLTree
 
@@ -268,12 +268,21 @@ class SkybridgeGame:
                 self.status.set(
                     f"WIN. {self.player_name.get().strip()} built exactly "
                     f"{self.bridge_length} m.")
+                self.root_window.after_idle(self.show_victory_popup)
             else:
                 self.finished = True
                 self.won = False
                 direction = "short" if self.bridge_length < 18 else "past"
                 self.status.set(
                     f"LOSE. The bridge is {direction}: {self.bridge_length} m, target 18 m.")
+
+    def show_victory_popup(self):
+        messagebox.showinfo(
+            "Victory!",
+            f"Congratulations, {self.player_name.get().strip()}!\n"
+            "You built the bridge to exactly 18 meters!",
+            parent=self.root_window,
+        )
 
     def refresh_ui(self):
         self.turn_label.set(f"Turn: {self.turn} of 4")
