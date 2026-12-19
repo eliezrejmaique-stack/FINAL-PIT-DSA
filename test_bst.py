@@ -1,5 +1,6 @@
 import unittest
 from bst import BST, AVLTree
+from game import SkybridgeGame
 
 
 class BSTTest(unittest.TestCase):
@@ -44,6 +45,35 @@ class AVLTest(unittest.TestCase):
         for key in [40, 30, 50, 25, 35, 45, 60, 47]:
             tree.insert(key, str(key))
         self.assertEqual(tree.inorder(), [25, 30, 35, 40, 45, 47, 50, 60])
+
+
+class VictoryTest(unittest.TestCase):
+    def test_exact_fourth_turn_sets_victory(self):
+        game = SkybridgeGame.__new__(SkybridgeGame)
+        game.turn = 4
+        game.bridge_length = 18
+        game.finished = False
+        game.won = False
+        game.player_name = None
+        game.status = None
+
+        class StringValue:
+            def __init__(self, value):
+                self.value = value
+
+            def get(self):
+                return self.value
+
+            def set(self, value):
+                self.value = value
+
+        game.player_name = StringValue("Alex")
+        game.status = StringValue("")
+        game.check_outcome()
+
+        self.assertTrue(game.finished)
+        self.assertTrue(game.won)
+        self.assertIn("WIN", game.status.get())
 
 
 if __name__ == "__main__":

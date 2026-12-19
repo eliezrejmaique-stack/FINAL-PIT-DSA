@@ -40,6 +40,7 @@ class SkybridgeGame:
         self.started = False
         self.finished = False
         self.used_scaffolding = False
+        self.won = False
         self.tree = BST()
         self.reset_tree()
 
@@ -140,6 +141,7 @@ class SkybridgeGame:
         self.started = True
         self.finished = False
         self.used_scaffolding = False
+        self.won = False
         self.reset_tree()
         self.key_entry.set("")
         self.search_label.set("Search path: --")
@@ -262,11 +264,13 @@ class SkybridgeGame:
         if self.turn >= 4:
             if self.bridge_length == 18:
                 self.finished = True
+                self.won = True
                 self.status.set(
                     f"WIN. {self.player_name.get().strip()} built exactly "
                     f"{self.bridge_length} m.")
             else:
                 self.finished = True
+                self.won = False
                 direction = "short" if self.bridge_length < 18 else "past"
                 self.status.set(
                     f"LOSE. The bridge is {direction}: {self.bridge_length} m, target 18 m.")
@@ -306,6 +310,32 @@ class SkybridgeGame:
         canvas.create_line(120, bank_y, width - 120, bank_y, fill="#f8fafc", width=3)
         canvas.create_text(width // 2, 28, text="18 m target",
                            fill="#f8fafc", font=("Segoe UI", 12, "bold"))
+
+        if getattr(self, "won", False):
+            banner_width = 430
+            banner_x1 = (width - banner_width) // 2
+            banner_x2 = banner_x1 + banner_width
+            canvas.create_rectangle(
+                banner_x1, 58, banner_x2, 112,
+                fill="#166534",
+                outline="#86efac",
+                width=4,
+            )
+            canvas.create_text(
+                width // 2,
+                85,
+                text=f"VICTORY!  {self.player_name.get().strip()} built 18 m",
+                fill="#ffffff",
+                font=("Segoe UI", 16, "bold"),
+            )
+            confetti = [
+                (banner_x1 - 18, 72, "#fbbf24"),
+                (banner_x1 - 38, 95, "#38bdf8"),
+                (banner_x2 + 18, 72, "#f472b6"),
+                (banner_x2 + 38, 95, "#86efac"),
+            ]
+            for x, y, color in confetti:
+                canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill=color, outline="")
 
         if not self.placed:
             canvas.create_text(width // 2, 85, text="No panels placed",
